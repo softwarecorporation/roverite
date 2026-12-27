@@ -1,6 +1,4 @@
-//! Roverite desktop browser shell — pocb-style gpui chrome with Servo rendering.
-//! Build: cargo run --features chrome,servo-render --bin roverite
-//! Shell: cargo run --features chrome --bin roverite
+//! Roverite desktop browser. Use `cargo run --no-default-features` for the shell alone.
 
 use gpui::prelude::*;
 use rv8::extensions::ExtensionRuntime;

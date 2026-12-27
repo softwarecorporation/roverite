@@ -1,0 +1,47 @@
+[package]
+name = "roverite"
+version = "0.1.0"
+edition = "2021"
+description = "A GPUI desktop browser powered by RV8"
+license-file = "LICENSE"
+repository = "https://github.com/softwarecorporation/roverite"
+publish = false
+
+[features]
+default = ["servo-render"]
+servo-render = [
+    "rv8/servo-render",
+    "dep:image",
+    "dep:keyboard-types",
+    "dep:log",
+    "dep:tokio",
+    "dep:core-foundation",
+    "dep:core-video",
+    "dep:io-surface",
+]
+
+[dependencies]
+rv8 = { path = "third_party/rv8" }
+gpui = { version = "=0.2.2", default-features = false, features = ["font-kit"] }
+dirs = "6"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+image = { version = "0.25", default-features = false, optional = true }
+keyboard-types = { version = "0.8.3", optional = true }
+log = { version = "0.4", optional = true }
+tokio = { version = "1", features = ["sync"], optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = { version = "0.10", optional = true }
+core-video = { version = "0.4.3", optional = true }
+io-surface = { version = "0.16", optional = true }
+
+# GPUI enables log's serde support. The extra fmt::Error conversion then
+# makes Stylo's generated ToCss implementations ambiguous.
+[patch.crates-io]
+serde_fmt = { path = "patches/serde_fmt" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
